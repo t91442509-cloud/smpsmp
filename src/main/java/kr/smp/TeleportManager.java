@@ -145,7 +145,7 @@ final class TeleportManager implements Listener, CommandExecutor {
 
     /** 대기 후 이동. target이 null을 돌려주면 취소 (상대가 나간 경우 등). */
     private void warmup(Player p, int seconds, Supplier<Location> target) {
-        cancel(p, null);
+        stopWarmup(p, null);
         if (seconds <= 0) {
             Location to = target.get();
             if (to != null) p.teleportAsync(to);
@@ -158,12 +158,12 @@ final class TeleportManager implements Listener, CommandExecutor {
             @Override
             public void run() {
                 if (combat.inCombat(p)) {
-                    cancel(p, "컴뱃에 걸려 이동이 취소되었습니다.");
+                    stopWarmup(p, "컴뱃에 걸려 이동이 취소되었습니다.");
                 } else if (!p.getWorld().equals(start.getWorld())
                         || p.getLocation().distanceSquared(start) > 0.09) {
-                    cancel(p, "움직여서 이동이 취소되었습니다.");
+                    stopWarmup(p, "움직여서 이동이 취소되었습니다.");
                 } else if (ticks <= 0) {
-                    cancel(p, null);
+                    stopWarmup(p, null);
                     Location to = target.get();
                     if (to != null) p.teleportAsync(to);
                     else SmpPlugin.msg(p, "이동할 수 없어 취소되었습니다.", NamedTextColor.RED);
@@ -178,7 +178,7 @@ final class TeleportManager implements Listener, CommandExecutor {
         warmups.put(p.getUniqueId(), task);
     }
 
-    private void cancel(Player p, String reason) {
+    private void stopWarmup(Player p, String reason) {
         BukkitTask task = warmups.remove(p.getUniqueId());
         if (task == null) return;
         task.cancel();
@@ -188,13 +188,13 @@ final class TeleportManager implements Listener, CommandExecutor {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDamage(EntityDamageEvent e) {
         if (e.getEntity() instanceof Player p && e.getFinalDamage() > 0) {
-            cancel(p, "피해를 입어 이동이 취소되었습니다.");
+            stopWarmup(p, "피해를 입어 이동이 취소되었습니다.");
         }
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
-        cancel(e.getPlayer(), null);
+        stopWarmup(e.getPlayer(), null);
         requests.remove(e.getPlayer().getUniqueId());
         requests.values().forEach(m -> m.remove(e.getPlayer().getUniqueId()));
     }
