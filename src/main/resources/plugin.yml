@@ -1,0 +1,23 @@
+name: SmpRules
+version: 1.0.0
+main: kr.smp.SmpPlugin
+api-version: '26.3'
+commands:
+  home:
+    usage: /home [이름]
+  sethome:
+    usage: /sethome <이름>
+  delhome:
+    usage: /delhome <이름>
+  tpa:
+    usage: /tpa <플레이어>
+  tpaccept:
+    usage: /tpaccept [플레이어]
+  tpdeny:
+    usage: /tpdeny [플레이어]
+  totemreset:
+    usage: /totemreset <플레이어>
+    permission: smp.admin
+permissions:
+  smp.admin:
+    default: op

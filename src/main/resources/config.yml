@@ -1,0 +1,20 @@
+border:
+  size: 4000          # 가로 세로 4000블록
+  center-x: 0
+  center-z: 0
+home:
+  max: 3              # 한 사람당 집 개수
+  warmup-seconds: 5   # 가만히 있어야 하는 시간
+tpa:
+  warmup-seconds: 0   # 수락 후 대기 시간 (0 = 바로 이동)
+  cooldown-seconds: 30
+  expire-seconds: 30
+combat:
+  seconds: 30
+  pearl-max-distance: 30
+  kill-on-quit: false # true면 컴뱃 중 나가면 사망
+totem:
+  max: 2
+  reset-on-death: true # false면 시즌 내내 2개만 사용 가능
+ban:
+  remove-items: true  # 메이스/창/돌풍구/크리스탈을 인벤토리에서 삭제
